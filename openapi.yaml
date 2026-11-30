@@ -1,0 +1,108 @@
+openapi: 3.0.4
+info:
+  title: Riddles
+  description: >-
+    Riddles returns a random riddle with its answer from a hand-curated
+    collection of about 500 classic riddles, puns and word puzzles. Filter by
+    category (animals, food, words, nature, music, places and more) and
+    difficulty, or fetch a riddle by its id. Paid plans add the pun explanation
+    behind the answer, the book each riddle comes from, and up to 20 riddles per
+    call.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/riddles:
+    get:
+      summary: Riddles
+      description: >-
+        Get a random riddle with its answer, optionally by category and
+        difficulty, or a specific riddle by id
+      operationId: riddles
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Riddle category
+          example: animals
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Riddle difficulty
+          example: easy
+        - name: id
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            A riddle id from an earlier response, e.g. rdl-0042, to fetch that
+            riddle again
+          example: rdl-0042
+        - name: count
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Number of different riddles to return, 1 to 20. Free plans get 1
+          example: 5
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  matching: 1
+                  count: 1
+                  riddles:
+                    - id: rdl-0002
+                      riddle: What flowers can be found between the nose and chin?
+                      answer: Tulips.
+                      explanation: two lips
+                      category: body
+                      difficulty: easy
+                      source:
+                        title: Conundrums, Riddles and Puzzles
+                        author: Dean Rivers
+                        year: 1903
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
