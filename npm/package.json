@@ -1,6 +1,6 @@
 {
   "name": "@apiverve/riddles",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Riddles returns a random riddle with its answer from a hand-curated collection of about 500 classic riddles, puns and word puzzles. Filter by category (animals, food, words, nature, music, places and more) and difficulty, or fetch a riddle by its id. Paid plans add the pun explanation behind the answer, the book each riddle comes from, and up to 20 riddles per call.",
   "main": "index.js",
   "types": "index.d.ts",
